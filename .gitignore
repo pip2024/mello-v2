@@ -39,6 +39,3 @@ coverage/
 
 # TypeScript
 *.tsbuildinfo
-
-# Local credentials
-src/data/credentials.json
