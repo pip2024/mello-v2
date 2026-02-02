@@ -82,10 +82,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     type: UserType,
     companyName?: string
   ): Promise<boolean> => {
-    // Mock sign up - in a real app, this would call an API
+    // Check if user already exists in credentials file
+    if (credentialsData.users.find((u) => u.email === email)) {
+      return false;
+    }
+
+    // Check if user already exists in localStorage
     const users = JSON.parse(localStorage.getItem('mentalHealthUsers') || '[]');
-    
-    // Check if user already exists
     if (users.find((u: any) => u.email === email)) {
       return false;
     }
